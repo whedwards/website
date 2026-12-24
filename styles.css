@@ -468,53 +468,32 @@ button {
 
 
 
-/* City selector lives inside the clock rather than the header. */
-.clock-place {
-  position: relative;
-  display: inline-block;
-  white-space: nowrap;
-}
-
-.clock-place::after {
-  content: "";
-  position: absolute;
-  width: 5px;
-  height: 5px;
-  right: 2px;
-  top: 50%;
-  border-right: 1px solid currentColor;
-  border-bottom: 1px solid currentColor;
-  transform: translateY(-70%) rotate(45deg);
-  pointer-events: none;
-  opacity: .75;
-}
-
-#place-select {
+/* Keep the location visually identical to the rest of the clock. */
+.clock-city {
   appearance: none;
   -webkit-appearance: none;
-  field-sizing: content;
   border: 0;
   border-radius: 0;
-  padding: 0 13px 0 0;
+  padding: 0;
   margin: 0;
   background: transparent;
   font: inherit;
-  color: inherit;
   line-height: inherit;
+  color: inherit;
   cursor: pointer;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
 }
 
-#place-select:focus-visible {
+@media (hover: hover) and (pointer: fine) {
+  .clock-city:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+}
+
+.clock-city:focus-visible {
   outline: 1px solid var(--green);
   outline-offset: 3px;
-}
-
-#place-select option {
-  background: var(--paper);
-  color: var(--green);
 }
 
 #clock {

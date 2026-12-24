@@ -131,8 +131,8 @@
   const clock =
     document.getElementById("clock");
 
-  const placeSelect =
-    document.getElementById("place-select");
+  const placeToggle =
+    document.getElementById("place-toggle");
 
   let userSelectedPlace = false;
 
@@ -454,7 +454,12 @@
 
   function updatePlaceSwitch() {
 
-    placeSelect.value = activePlace;
+    const otherPlace = activePlace === "galesburg" ? "stanford" : "galesburg";
+    const currentName = places[activePlace].shortName;
+    const otherName = places[otherPlace].shortName;
+
+    placeToggle.textContent = currentName;
+    placeToggle.setAttribute("aria-label", `${currentName} — switch to ${otherName}`);
 
   }
 
@@ -580,9 +585,9 @@
     ========================================
   */
 
-  placeSelect.addEventListener("change", () => {
+  placeToggle.addEventListener("click", () => {
     userSelectedPlace = true;
-    setPlace(placeSelect.value);
+    setPlace(activePlace === "galesburg" ? "stanford" : "galesburg");
   });
 
 
