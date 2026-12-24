@@ -55,9 +55,12 @@
   object-fit: contain;
 }
 .gear-part {
-  color: var(--muted);
   font-size: 13px;
   margin: 0;
+}
+.gear-return {
+  margin: 0 0 24px;
+  font-size: 14px;
 }
 .gear-detail {
   display: grid;
@@ -81,9 +84,6 @@
   gap: 10px;
   padding: 9px 0;
   border-top: 1px solid var(--line);
-}
-.gear-specs dt {
-  color: var(--muted);
 }
 .gear-specs dd {
   margin: 0;
