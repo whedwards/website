@@ -552,12 +552,29 @@ main {
   min-width: 0;
 }
 
-/* Keep the homepage at least as tall as the viewport. */
+/* Keep the postcard composition at the true center of the viewport.
+   Equal flexible tracks above and below it leave the nav at the top. */
 .home-landing {
   min-height: 100vh;
   min-height: 100dvh;
+  display: grid;
+  grid-template-rows: minmax(min-content, 1fr) auto minmax(0, 1fr);
+}
+
+.home-landing > .site-header {
+  align-self: start;
+}
+
+.home-landing > main {
+  grid-row: 2;
   display: flex;
   flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.home-landing .hero {
+  margin: 24px auto;
 }
 
 .interior-page .content-section {
@@ -751,13 +768,6 @@ main {
     gap: 18px;
   }
 
-
-  .home-landing > main {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-  }
 
   .home-landing .hero {
     width: min(620px, calc(100% - 28px));
