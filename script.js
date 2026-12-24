@@ -593,39 +593,6 @@
 
   /*
     ========================================
-    FOOTER LOCATION LINKS
-    ========================================
-  */
-
-  document
-    .querySelectorAll(".footer-switch")
-    .forEach(button => {
-
-      button.addEventListener(
-        "click",
-        () => {
-
-          userSelectedPlace = true;
-
-          setPlace(
-            button.dataset.place
-          );
-
-
-          document
-            .getElementById("home")
-            .scrollIntoView({
-              behavior: "smooth"
-            });
-
-        }
-      );
-
-    });
-
-
-  /*
-    ========================================
     DISTANCE
     ========================================
   */
