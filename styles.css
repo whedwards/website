@@ -99,7 +99,7 @@ button {
     0
     16px;
 
-  font-size: 28px;
+  font-size: 32px;
   font-weight: 600;
   line-height: 1.2;
 
@@ -118,7 +118,7 @@ button {
 }
 
 .postcard {
-  width: min(620px, 88vw);
+  width: min(680px, 88vw);
 
   aspect-ratio: 1.53;
 
@@ -462,7 +462,7 @@ button {
 
   text-align: center;
 
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 600;
 
   font-variant-numeric:
@@ -806,23 +806,23 @@ main {
   }
 
   .home-landing .hero {
-    width: min(620px, calc(100% - 28px));
+    width: min(680px, calc(100% - 28px));
     margin: 24px auto;
   }
 
   .home-title {
     margin-bottom: 14px;
 
-    font-size: 24px;
+    font-size: 26px;
   }
 
   .home-landing .postcard {
     width: 100%;
-    max-width: 620px;
+    max-width: 680px;
   }
 
   .clock-line {
-    font-size: 14px;
+    font-size: 15px;
   }
 
   .board-grid {
