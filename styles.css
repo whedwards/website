@@ -112,7 +112,7 @@ button {
     0
     4px;
 
-  font-size: 32px;
+  font-size: 34px;
   font-weight: 600;
   line-height: 1.2;
 
@@ -475,7 +475,7 @@ button {
 
   text-align: center;
 
-  font-size: 18px;
+  font-size: 19px;
   font-weight: 600;
 
   font-variant-numeric:
@@ -826,7 +826,7 @@ main {
   .home-title {
     margin-bottom: 4px;
 
-    font-size: 26px;
+    font-size: 28px;
   }
 
   .home-landing .postcard {
@@ -835,7 +835,7 @@ main {
   }
 
   .clock-line {
-    font-size: 15px;
+    font-size: 16px;
   }
 
   .board-grid {
