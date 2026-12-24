@@ -52,75 +52,21 @@ button {
   margin: 18px auto 0;
 
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: 1fr;
   align-items: center;
 
   font-size: 15px;
 }
 
 
-/*
-  Keeping the nav in the middle grid column
-  means it stays genuinely centered even
-  though the location control is on the right.
-*/
-
 .site-header nav {
-  grid-column: 2;
+  grid-column: 1;
 
   display: flex;
   justify-content: center;
   align-items: center;
 
   gap: 20px;
-}
-
-
-/* ========================================
-   LOCATION SWITCH
-   ======================================== */
-
-.place-switch {
-  grid-column: 3;
-  justify-self: end;
-
-  display: flex;
-  align-items: center;
-
-  gap: 5px;
-
-  font-size: 13px;
-}
-
-.place-option {
-  appearance: none;
-
-  margin: 0;
-  padding: 0;
-
-  border: 0;
-  background: transparent;
-
-  color: inherit;
-
-  cursor: pointer;
-
-  opacity: .52;
-
-  text-decoration: none;
-
-  transition:
-    opacity .15s ease;
-}
-
-.place-option.is-active {
-  opacity: 1;
-}
-
-.place-option:hover {
-  opacity: 1;
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 
@@ -521,6 +467,61 @@ button {
 }
 
 
+
+/* City selector lives inside the clock rather than the header. */
+.clock-place {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.clock-place::after {
+  content: "";
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  right: 2px;
+  top: 50%;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+  opacity: .75;
+}
+
+#place-select {
+  appearance: none;
+  -webkit-appearance: none;
+  field-sizing: content;
+  border: 0;
+  border-radius: 0;
+  padding: 0 13px 0 0;
+  margin: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  line-height: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+#place-select:focus-visible {
+  outline: 1px solid var(--green);
+  outline-offset: 3px;
+}
+
+#place-select option {
+  background: var(--paper);
+  color: var(--green);
+}
+
+#clock {
+  white-space: nowrap;
+}
+
+
 /* ========================================
    GENERAL CONTENT
    ======================================== */
@@ -809,11 +810,6 @@ button {
     gap: 14px;
   }
 
-  .place-switch {
-    grid-column: 1;
-
-    justify-self: center;
-  }
 
   .hero {
     margin-top: 52px;

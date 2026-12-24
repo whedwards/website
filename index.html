@@ -26,28 +26,6 @@
       <a href="#about">About</a>
     </nav>
 
-    <div class="place-switch" aria-label="Postcard location">
-
-      <button
-        class="place-option"
-        type="button"
-        data-place="galesburg"
-      >
-        Galesburg
-      </button>
-
-      <span aria-hidden="true">/</span>
-
-      <button
-        class="place-option"
-        type="button"
-        data-place="stanford"
-      >
-        Stanford
-      </button>
-
-    </div>
-
   </header>
 
 
@@ -136,12 +114,13 @@
 
 
       <!-- LIVE CLOCK -->
-      <p
-        id="clock"
-        class="clock-line"
-        aria-live="polite"
-      >
-        Galesburg:: —
+      <p class="clock-line">
+        <span class="clock-place">
+          <select id="place-select" aria-label="Postcard location">
+            <option value="galesburg">Galesburg</option>
+            <option value="stanford">Stanford</option>
+          </select>
+        </span><span class="clock-separator"> :: </span><span id="clock">—</span>
       </p>
 
     </section>

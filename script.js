@@ -131,8 +131,10 @@
   const clock =
     document.getElementById("clock");
 
-  const placeOptions =
-    document.querySelectorAll(".place-option");
+  const placeSelect =
+    document.getElementById("place-select");
+
+  let userSelectedPlace = false;
 
 
   /*
@@ -437,7 +439,6 @@
 
 
     clock.textContent =
-      `${place.shortName} :: ` +
       `${year}-${month}-${day}, ` +
       `${hour}:${minute}:${second} ` +
       `${period}`;
@@ -453,35 +454,7 @@
 
   function updatePlaceSwitch() {
 
-    placeOptions.forEach(button => {
-
-      const isActive =
-        button.dataset.place ===
-        activePlace;
-
-
-      button.classList.toggle(
-        "is-active",
-        isActive
-      );
-
-
-      if (isActive) {
-
-        button.setAttribute(
-          "aria-current",
-          "true"
-        );
-
-      } else {
-
-        button.removeAttribute(
-          "aria-current"
-        );
-
-      }
-
-    });
+    placeSelect.value = activePlace;
 
   }
 
@@ -603,23 +576,13 @@
 
   /*
     ========================================
-    TOP-RIGHT LOCATION SWITCH
+    CLOCK LOCATION SELECTOR
     ========================================
   */
 
-  placeOptions.forEach(button => {
-
-    button.addEventListener(
-      "click",
-      () => {
-
-        setPlace(
-          button.dataset.place
-        );
-
-      }
-    );
-
+  placeSelect.addEventListener("change", () => {
+    userSelectedPlace = true;
+    setPlace(placeSelect.value);
   });
 
 
@@ -636,6 +599,8 @@
       button.addEventListener(
         "click",
         () => {
+
+          userSelectedPlace = true;
 
           setPlace(
             button.dataset.place
@@ -800,23 +765,16 @@
 
   async function initialize() {
 
-    const initialPlace =
-      await determineInitialPlace();
+    // Display a clock immediately, even while the IP lookup runs.
+    tick();
+    setInterval(tick, 1000);
 
+    const initialPlace = await determineInitialPlace();
 
-    setPlace(
-      initialPlace
-    );
-
-
-    /*
-      Update the visible clock every second.
-    */
-
-    setInterval(
-      tick,
-      1000
-    );
+    // Never override an explicit selection made during the IP lookup.
+    if (!userSelectedPlace) {
+      setPlace(initialPlace);
+    }
 
   }
 
