@@ -2,9 +2,10 @@
   const disclosure = document.querySelector(".nav-gear");
   if (!disclosure) return;
   const summary = disclosure.querySelector("summary");
+  const grid = document.querySelector(".gear-grid");
 
   document.addEventListener("pointerdown", (event) => {
-    if (disclosure.open && !disclosure.contains(event.target)) {
+    if (!grid && disclosure.open && !disclosure.contains(event.target)) {
       disclosure.open = false;
     }
   });
@@ -18,19 +19,18 @@
   });
 
   disclosure.addEventListener("focusout", (event) => {
-    if (event.relatedTarget && !disclosure.contains(event.relatedTarget)) {
+    if (!grid && event.relatedTarget && !disclosure.contains(event.relatedTarget)) {
       disclosure.open = false;
     }
   });
 
   disclosure.querySelectorAll(".nav-dropdown a").forEach((link) => {
     link.addEventListener("click", () => {
-      disclosure.open = false;
+      if (!grid) disclosure.open = false;
     });
   });
 
   // The collection itself remains at /gear/. Category links select a view.
-  const grid = document.querySelector(".gear-grid");
   if (!grid) return;
 
   const category = new URLSearchParams(window.location.search).get("category");

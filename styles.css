@@ -168,6 +168,25 @@ button {
   font-weight: 400;
 }
 
+/* On the collection views, leave room for the open category navigation. */
+.gear-collection-header {
+  --gear-menu-space: 74px;
+}
+.gear-collection-header:has(.nav-gear[open]) {
+  padding-bottom: calc(12px + var(--gear-menu-space));
+}
+.gear-collection-header .nav-dropdown {
+  top: calc(100% - var(--gear-menu-space));
+}
+.gear-collection-header:has(.nav-gear[open]) + .interior-page .gear-section {
+  margin-top: 28px;
+}
+@media (max-width: 760px) {
+  .gear-collection-header:has(.nav-gear[open]) + .interior-page .gear-section {
+    margin-top: 18px;
+  }
+}
+
 /* ========================================
    HOME
    ======================================== */
