@@ -20,6 +20,7 @@
   --cream: #f3efe4;
   --muted: #657168;
   --line: rgba(36, 64, 50, .22);
+  --edge-bar: 44px;
 }
 
 * {
@@ -64,13 +65,18 @@ button {
    ======================================== */
 
 .site-header {
-  width: min(1120px, calc(100% - 40px));
-  margin: 18px auto 0;
+  width: 100%;
+  min-height: var(--edge-bar);
+  margin: 0;
+  padding: 0 16px;
+  flex: 0 0 auto;
 
   display: grid;
   grid-template-columns: 1fr;
   align-items: center;
 
+  background: var(--green);
+  color: var(--cream);
   font-size: 15px;
 }
 
@@ -83,6 +89,17 @@ button {
   align-items: center;
 
   gap: 20px;
+}
+
+.site-header nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--edge-bar);
+}
+
+.site-header nav a:focus-visible {
+  outline: 1px solid var(--cream);
+  outline-offset: -2px;
 }
 
 
@@ -522,12 +539,17 @@ main {
   min-width: 0;
 }
 
-/* Keep the footer entirely below the first screen. */
+/* Show only a header-height strip of the footer in the first viewport.
+   On exceptionally short screens, let the composition take its natural height. */
 .home-landing {
-  min-height: 100vh;
-  min-height: 100dvh;
+  min-height: calc(100vh - var(--edge-bar));
+  min-height: calc(100dvh - var(--edge-bar));
   display: flex;
   flex-direction: column;
+}
+
+.home-landing .hero {
+  margin-bottom: 24px;
 }
 
 .interior-page .content-section {
