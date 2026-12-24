@@ -748,7 +748,7 @@ main {
 .site-footer {
   position: relative;
 
-  min-height: 180px;
+  min-height: 400px;
 
   overflow: hidden;
 
@@ -786,18 +786,12 @@ main {
   max-width: 900px;
 }
 
-.footer-index > a {
-  font-weight: 500;
+.footer-index h2 {
+  margin: 0 0 12px;
+  font-size: 14px;
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: .05em;
-  text-decoration: none;
-  width: fit-content;
-}
-
-.footer-index > a:hover,
-.footer-index > a:focus-visible {
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 .footer-index a,

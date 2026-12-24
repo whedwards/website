@@ -12,7 +12,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 
-  <link rel="stylesheet" href="/styles.css?v=footer-index-1">
+  <link rel="stylesheet" href="/styles.css?v=footer-columns-1">
 </head>
 
 <body>
@@ -131,10 +131,23 @@
 
   <footer class="site-footer">
     <nav class="footer-index" aria-label="Footer navigation">
-      <a href="/">Home</a>
-      <a href="/gear/">Gear</a>
-      <a href="/work/">Work</a>
-      <a href="/about/">About</a>
+      <div>
+        <h2>Home</h2>
+        <button class="footer-switch" data-place="galesburg" type="button">Galesburg</button>
+        <button class="footer-switch" data-place="stanford" type="button">Stanford</button>
+      </div>
+      <div>
+        <h2>Gear</h2>
+        <a href="/gear/">Keyboards</a>
+      </div>
+      <div>
+        <h2>Work</h2>
+        <a href="/work/">Projects</a>
+      </div>
+      <div>
+        <h2>About</h2>
+        <a href="/about/">Biography</a>
+      </div>
     </nav>
   </footer>
 
