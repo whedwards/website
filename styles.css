@@ -168,6 +168,16 @@ button {
   font-weight: 400;
 }
 
+/* Bridge the small visual gap so the desktop pointer can reach the menu. */
+@media (hover: hover) and (pointer: fine) {
+  .nav-dropdown::before {
+    content: "";
+    position: absolute;
+    inset: -14px 0 auto;
+    height: 14px;
+  }
+}
+
 /* On the collection views, leave room for the open category navigation. */
 .gear-collection-header {
   --gear-menu-space: 74px;

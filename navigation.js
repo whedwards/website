@@ -4,29 +4,70 @@
   const summary = disclosure.querySelector("summary");
   const grid = document.querySelector(".gear-grid");
 
+  const hoverCapable = window.matchMedia("(hover: hover) and (pointer: fine)");
+  const dropdown = disclosure.querySelector(".nav-dropdown");
+  let closeTimer = null;
+
+  const cancelClose = () => {
+    if (closeTimer !== null) window.clearTimeout(closeTimer);
+    closeTimer = null;
+  };
+  const closeMenu = () => {
+    cancelClose();
+    disclosure.open = false;
+  };
+
+  disclosure.addEventListener("pointerenter", (event) => {
+    if (!hoverCapable.matches || event.pointerType !== "mouse") return;
+    cancelClose();
+    disclosure.open = true;
+  });
+
+  disclosure.addEventListener("pointerleave", (event) => {
+    if (grid || !hoverCapable.matches || event.pointerType !== "mouse") return;
+    cancelClose();
+    closeTimer = window.setTimeout(() => {
+      closeTimer = null;
+      // Keep the panel accessible while navigating its links by keyboard.
+      if (!disclosure.matches(":hover") && !dropdown.contains(document.activeElement)) {
+        disclosure.open = false;
+      }
+    }, 180);
+  });
+
+  // A pointer click on an already-hovered trigger should not close the panel.
+  // Native activation remains available on touchscreens and with a keyboard.
+  summary.addEventListener("click", (event) => {
+    if (!grid && hoverCapable.matches && event.detail > 0 && summary.matches(":hover")) {
+      event.preventDefault();
+      cancelClose();
+      disclosure.open = true;
+    }
+  });
+
   document.addEventListener("pointerdown", (event) => {
     if (!grid && disclosure.open && !disclosure.contains(event.target)) {
-      disclosure.open = false;
+      closeMenu();
     }
   });
 
   disclosure.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && disclosure.open) {
       event.preventDefault();
-      disclosure.open = false;
+      closeMenu();
       summary.focus();
     }
   });
 
   disclosure.addEventListener("focusout", (event) => {
     if (!grid && event.relatedTarget && !disclosure.contains(event.relatedTarget)) {
-      disclosure.open = false;
+      closeMenu();
     }
   });
 
   disclosure.querySelectorAll(".nav-dropdown a").forEach((link) => {
     link.addEventListener("click", () => {
-      if (!grid) disclosure.open = false;
+      if (!grid) closeMenu();
     });
   });
 
