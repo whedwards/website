@@ -509,6 +509,14 @@ main {
   min-width: 0;
 }
 
+/* Give the postcard the first screen; only a quiet strip of the footer is visible. */
+.home-landing {
+  min-height: calc(100vh - 28px);
+  min-height: calc(100svh - 28px);
+  display: flex;
+  flex-direction: column;
+}
+
 .interior-page .content-section {
   margin-top: 72px;
 }
