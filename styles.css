@@ -131,7 +131,7 @@ button {
 }
 
 .postcard {
-  width: min(680px, 88vw);
+  width: min(620px, 88vw);
 
   aspect-ratio: 1.53;
 
@@ -819,7 +819,7 @@ main {
   }
 
   .home-landing .hero {
-    width: min(680px, calc(100% - 28px));
+    width: min(620px, calc(100% - 28px));
     margin: 24px auto;
   }
 
@@ -831,7 +831,7 @@ main {
 
   .home-landing .postcard {
     width: 100%;
-    max-width: 680px;
+    max-width: 620px;
   }
 
   .clock-line {
