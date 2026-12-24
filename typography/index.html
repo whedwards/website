@@ -9,7 +9,7 @@
   <link rel="icon" href="/assets/favicon.ico">
   <link rel="stylesheet" href="/styles.css?v=stix-site-1">
   <link rel="stylesheet" href="/gear/gear.css?v=stix-site-1">
-  <link rel="stylesheet" href="/typography/preview.css?v=1">
+  <link rel="stylesheet" href="/typography/preview.css?v=2">
 </head>
 <body>
   <header class="test-toolbar">
@@ -17,8 +17,11 @@
       <div class="font-controls">
         <label for="font-choice">Typeface</label>
         <select id="font-choice">
-          <option value="stix" selected>STIX Two Text</option>
-          <option value="georgia">Georgia</option>
+          <option value="georgia" selected>Georgia</option>
+          <option value="charter">Charter</option>
+          <option value="literata">Literata</option>
+          <option value="source-serif">Source Serif 4</option>
+          <option value="stix">STIX Two Text</option>
           <option value="times">Times New Roman</option>
           <option value="newsreader">Newsreader</option>
           <option value="garamond">EB Garamond</option>
@@ -26,6 +29,15 @@
           <option value="baskerville">Libre Baskerville</option>
         </select>
         <button type="button" id="previous-font" disabled>Previous font</button>
+      </div>
+      <div class="weight-controls">
+        <label for="weight-choice">Name &amp; clock</label>
+        <select id="weight-choice">
+          <option value="400">Regular (400)</option>
+          <option value="500">Medium (500)</option>
+          <option value="600" selected>Semibold (600)</option>
+          <option value="700">Bold (700)</option>
+        </select>
       </div>
       <div class="view-controls" aria-label="Preview page">
         <button type="button" data-preview-view="home" aria-pressed="true">Home</button>
@@ -266,6 +278,6 @@
 
   </footer>
   </div>
-  <script src="/typography/preview.js?v=1"></script>
+  <script src="/typography/preview.js?v=2"></script>
 </body>
 </html>

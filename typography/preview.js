@@ -1,5 +1,8 @@
 (() => {
   const fonts = {
+    charter: '"Charter", "Times New Roman", Times, serif',
+    literata: '"Literata", "Times New Roman", Times, serif',
+    "source-serif": '"Source Serif 4", "Times New Roman", Times, serif',
     stix: '"STIX Two Text", "Times New Roman", Times, serif',
     georgia: 'Georgia, "Times New Roman", Times, serif',
     times: '"Times New Roman", Times, serif',
@@ -10,16 +13,19 @@
   };
   const views = ["home", "gear", "keyboard"];
   const qs = new URLSearchParams(location.search);
-  let font = Object.hasOwn(fonts, qs.get("font")) ? qs.get("font") : "stix";
+  let font = Object.hasOwn(fonts, qs.get("font")) ? qs.get("font") : "georgia";
   let view = views.includes(qs.get("view")) ? qs.get("view") : "home";
+  const weights = ["400", "500", "600", "700"];
+  let weight = weights.includes(qs.get("weight")) ? qs.get("weight") : "600";
   let previous = null;
   const preview = document.getElementById("preview-site");
   const select = document.getElementById("font-choice");
+  const weightSelect = document.getElementById("weight-choice");
   const previousButton = document.getElementById("previous-font");
   const landing = document.getElementById("preview-landing");
   const content = document.getElementById("preview-content");
   function syncUrl() {
-    const next = new URLSearchParams({font, view});
+    const next = new URLSearchParams({font, view, weight});
     history.replaceState(null, "", "?" + next.toString());
   }
   function applyFont(next, remember = true) {
@@ -29,6 +35,13 @@
     preview.style.setProperty("--preview-font", fonts[font]);
     select.value = font;
     previousButton.disabled = !previous || previous === font;
+    syncUrl();
+  }
+  function applyWeight(next) {
+    if (!weights.includes(next)) return;
+    weight = next;
+    weightSelect.value = weight;
+    preview.style.setProperty("--preview-heading-weight", weight);
     syncUrl();
   }
   function applyView(next, scroll = true) {
@@ -48,6 +61,7 @@
     if (scroll) scrollTo({top:0, behavior:"instant"});
   }
   select.addEventListener("change", () => applyFont(select.value));
+  weightSelect.addEventListener("change", () => applyWeight(weightSelect.value));
   previousButton.addEventListener("click", () => { if (previous) applyFont(previous); });
   document.querySelectorAll("[data-preview-view]").forEach(el => el.addEventListener("click", event => {
     event.preventDefault();
@@ -70,6 +84,7 @@
     tick();
   });
   applyFont(font, false);
+  applyWeight(weight);
   applyView(view, false);
   tick();
   setInterval(tick, 1000);

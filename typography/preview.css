@@ -28,6 +28,35 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Charter";
+  src: url("/assets/fonts/charter-regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Charter";
+  src: url("/assets/fonts/charter-bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Literata";
+  src: url("/assets/fonts/literata-variable.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("/assets/fonts/sourceserif4-variable.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 .test-toolbar {
   position: sticky;
   top: 0;
@@ -46,13 +75,13 @@
   gap: 10px 24px;
   align-items: center;
 }
-.font-controls, .view-controls {
+.font-controls, .weight-controls, .view-controls {
   display: flex;
   flex-wrap: wrap;
   gap: 7px;
   align-items: center;
 }
-.font-controls label { margin-right: 4px; }
+.font-controls label, .weight-controls label { margin-right: 4px; }
 .test-toolbar button, .test-toolbar select {
   font: inherit;
   color: var(--green);
@@ -74,8 +103,14 @@
 .test-toolbar :focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
 .exit-preview { margin-left: auto; white-space: nowrap; }
 #preview-site {
-  --preview-font: "STIX Two Text", "Times New Roman", serif;
+  --preview-font: Georgia, "Times New Roman", serif;
+  --preview-heading-weight: 600;
   font-family: var(--preview-font);
+}
+#preview-site .home-title,
+#preview-site .clock-line,
+#preview-site .clock-city {
+  font-weight: var(--preview-heading-weight);
 }
 #preview-landing:not(.home-landing) { display:flex; flex-direction:column; min-height:100vh; }
 #preview-landing.home-landing {
