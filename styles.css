@@ -7,9 +7,9 @@
 }
 
 :root {
-  --paper: #fbfaf6;
-  --green: #244032;
-  --line: rgba(36, 64, 50, .22);
+  --paper: #fdfdfc;
+  --green: #1e5737;
+  --line: rgba(30, 87, 55, .22);
 }
 
 * {
