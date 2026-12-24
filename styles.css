@@ -509,10 +509,10 @@ main {
   min-width: 0;
 }
 
-/* Give the postcard the first screen; only a quiet strip of the footer is visible. */
+/* Keep the footer entirely below the first screen. */
 .home-landing {
-  min-height: calc(100vh - 28px);
-  min-height: calc(100svh - 28px);
+  min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
 }
