@@ -147,7 +147,4 @@
 .gear-reference { margin: 14px 0 0; font-size: 13px; color: var(--muted); }
 
   
-/* Times typography for the Gear catalogue. */
-.gear-section {
-  font-family: "Times New Roman", Times, serif;
-}
+/* Gear uses the shared site typography. */

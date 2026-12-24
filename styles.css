@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "STIX Two Text";
+  src: url("/assets/fonts/STIXTwoText-Variable.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
 :root {
   --paper: #fbfaf6;
   --green: #244032;
@@ -22,7 +30,7 @@ body {
   background: var(--paper);
   color: var(--green);
 
-  font-family: "Times New Roman", Times, serif;
+  font-family: "STIX Two Text", "Times New Roman", Times, serif;
 
   line-height: 1.45;
 }
