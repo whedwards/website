@@ -744,29 +744,6 @@ button {
   text-underline-offset: 3px;
 }
 
-.footer-doodle {
-  position: absolute;
-
-  right:
-    max(
-      20px,
-      calc(
-        (100% - 1120px) / 2
-      )
-    );
-
-  bottom: 30px;
-
-  width: 190px;
-
-  color:
-    var(--cream);
-
-  transform:
-    rotate(-5deg);
-
-  opacity: .96;
-}
 
 
 /* ========================================
@@ -842,12 +819,6 @@ button {
     grid-template-columns:
       1fr
       1fr;
-
-    padding-bottom: 150px;
-  }
-
-  .footer-doodle {
-    width: 150px;
   }
 }
 
