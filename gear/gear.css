@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Public Sans";
+  src: url("/assets/fonts/PublicSans-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 /* Gear collection — shared by the collection and individual object pages. */
 .interior-page .gear-section {
   margin-top: 56px;
@@ -137,3 +145,9 @@
 }
 
 .gear-reference { margin: 14px 0 0; font-size: 13px; color: var(--muted); }
+
+  
+/* Test Public Sans on Gear content without changing the shared navigation. */
+.gear-section {
+  font-family: "Public Sans", Arial, sans-serif;
+}
