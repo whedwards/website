@@ -1,0 +1,139 @@
+/* Gear collection — shared by the collection and individual object pages. */
+.interior-page .gear-section {
+  margin-top: 56px;
+  margin-bottom: 110px;
+}
+.gear-heading {
+  font-weight: normal;
+  font-size: 26px;
+  line-height: 1.2;
+  margin: 0 0 30px;
+}
+.gear-grid,
+.gear-photos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 25px;
+  row-gap: 38px;
+  align-items: start;
+}
+.gear-item,
+.gear-photos figure {
+  margin: 0;
+  min-width: 0;
+}
+.gear-link {
+  display: block;
+  text-decoration: none;
+}
+.gear-link h2 {
+  margin: 10px 0 2px;
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: normal;
+}
+.gear-link:hover h2,
+.gear-link:focus-visible h2 {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.gear-link:focus-visible,
+.gear-enlarge:focus-visible {
+  outline: 1px solid var(--green);
+  outline-offset: 4px;
+}
+.gear-frame {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: #fff;
+}
+.gear-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.gear-part,
+.gear-photos figcaption {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0;
+}
+.gear-return {
+  margin: 0 0 24px;
+  font-size: 14px;
+}
+.gear-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 40px;
+}
+.gear-details-text h1 {
+  font-size: clamp(22px, 2.6vw, 30px);
+  line-height: 1.25;
+  font-weight: normal;
+  margin: 0 0 26px;
+}
+.gear-specs {
+  margin: 0;
+  font-size: 14px;
+}
+.gear-specs > div {
+  display: grid;
+  grid-template-columns: minmax(95px, 0.85fr) minmax(0, 1.15fr);
+  gap: 10px;
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+}
+.gear-specs dt {
+  color: var(--muted);
+}
+.gear-specs dd {
+  margin: 0;
+}
+.gear-photos {
+  margin: 45px 0 0;
+}
+.gear-photos figcaption {
+  margin: 7px 0 0;
+}
+.gear-enlarge {
+  cursor: zoom-in;
+}
+@media (max-width: 760px) {
+  .interior-page .gear-section {
+    width: calc(100% - 32px);
+    margin-top: 40px;
+    margin-bottom: 80px;
+  }
+  .gear-heading {
+    font-size: 23px;
+    margin-bottom: 22px;
+  }
+  .gear-grid, .gear-photos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 14px;
+    row-gap: 28px;
+  }
+  .gear-link h2 {
+    font-size: 14px;
+    margin-top: 8px;
+  }
+  .gear-part, .gear-photos figcaption {
+    font-size: 12px;
+  }
+  .gear-detail {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .gear-photos {
+    margin-top: 35px;
+  }
+  .gear-details-text h1 {
+    margin-bottom: 16px;
+  }
+}
+
+.gear-reference { margin: 14px 0 0; font-size: 13px; color: var(--muted); }
