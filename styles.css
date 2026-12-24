@@ -111,6 +111,63 @@ button {
 }
 
 
+/* Expandable Gear navigation. The panel overlays content without shifting it. */
+.nav-gear {
+  margin: 0;
+}
+.nav-gear > summary {
+  display: inline-flex;
+  align-items: center;
+  list-style: none;
+  font-weight: 500;
+  letter-spacing: .015em;
+  cursor: pointer;
+}
+.nav-gear > summary::-webkit-details-marker {
+  display: none;
+}
+.nav-gear.is-current > summary,
+.nav-gear[open] > summary,
+.nav-gear > summary:focus-visible {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.nav-gear > summary:focus-visible {
+  outline: 1px solid var(--green);
+  outline-offset: 3px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .nav-gear > summary:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+}
+.nav-gear:not([open]) .nav-dropdown {
+  display: none;
+}
+.nav-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(620px, calc(100% - 32px));
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 8px;
+  border: 1px solid var(--green);
+  background: var(--paper);
+}
+.site-header .nav-dropdown a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 4px;
+  text-align: center;
+  font-weight: 400;
+}
+
 /* ========================================
    HOME
    ======================================== */

@@ -12,7 +12,8 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 
-  <link rel="stylesheet" href="/styles.css?v=20261224-3">
+  <link rel="stylesheet" href="/styles.css?v=20261224-4">
+  <script src="/navigation.js?v=1" defer></script>
 </head>
 
 <body>
@@ -21,7 +22,14 @@
 
     <nav aria-label="Primary navigation">
       <a href="/">Home</a>
-      <a href="/gear/">Gear</a>
+      <details class="nav-gear">
+        <summary>Gear</summary>
+        <div class="nav-dropdown">
+          <a href="/gear/" data-gear-view="all">All Gear</a>
+          <a href="/gear/?category=keyboards" data-gear-view="keyboards">Keyboards</a>
+          <a href="/gear/?category=keypads" data-gear-view="keypads">Keypads</a>
+        </div>
+      </details>
       <a href="/work/">Work</a>
       <a href="/about/" aria-current="page">About</a>
     </nav>

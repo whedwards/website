@@ -8,14 +8,22 @@
   <link rel="icon" href="/assets/favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="/styles.css?v=20261224-3">
+  <link rel="stylesheet" href="/styles.css?v=20261224-4">
   <link rel="stylesheet" href="/gear/gear.css?v=20261224-2">
+  <script src="/navigation.js?v=1" defer></script>
 </head>
 <body>
   <header class="site-header">
     <nav aria-label="Primary navigation">
       <a href="/">Home</a>
-      <a href="/gear/" aria-current="page">Gear</a>
+      <details class="nav-gear is-current">
+        <summary>Gear</summary>
+        <div class="nav-dropdown">
+          <a href="/gear/" data-gear-view="all">All Gear</a>
+          <a href="/gear/?category=keyboards" data-gear-view="keyboards">Keyboards</a>
+          <a href="/gear/?category=keypads" data-gear-view="keypads">Keypads</a>
+        </div>
+      </details>
       <a href="/work/">Work</a>
       <a href="/about/">About</a>
     </nav>
@@ -24,56 +32,56 @@
     <section class="content-section gear-section" aria-labelledby="gear-title">
       <h1 id="gear-title" class="gear-heading">Gear</h1>
       <div class="gear-grid">
-        <article class="gear-item">
+        <article class="gear-item" data-category="keyboards">
           <a class="gear-link" href="/gear/1392980/">
             <div class="gear-frame"><img src="/assets/gear/1392980/1392980-front.jpg" width="2048" height="1536" alt="IBM 3151 Space Saving Keyboard" decoding="async"></div>
             <h2>IBM 3151 Space Saving Keyboard</h2>
             <p class="gear-part">Part No. 1392980</p>
           </a>
         </article>
-        <article class="gear-item">
+        <article class="gear-item" data-category="keyboards">
           <a class="gear-link" href="/gear/1391518/">
             <div class="gear-frame"><img src="/assets/gear/1391518/1391518-front.jpg" width="2048" height="1536" alt="IBM 3162 Space Saving Keyboard" decoding="async"></div>
             <h2>IBM 3162 Space Saving Keyboard</h2>
             <p class="gear-part">Part No. 1391518</p>
           </a>
         </article>
-        <article class="gear-item">
+        <article class="gear-item" data-category="keyboards">
           <a class="gear-link" href="/gear/1395682/">
             <div class="gear-frame"><img src="/assets/gear/1395682/1395682-front.jpg" width="1538" height="1153" alt="IBM 7785 Service Bay System Space Saving Keyboard" decoding="async"></div>
             <h2>IBM 7785 Service Bay System Space Saving Keyboard</h2>
             <p class="gear-part">Part No. 1395682</p>
           </a>
         </article>
-        <article class="gear-item">
+        <article class="gear-item" data-category="keypads">
           <a class="gear-link" href="/gear/1393387/">
             <div class="gear-frame"><img src="/assets/gear/1393387/1393387-front.jpg" width="1923" height="1442" alt="IBM Screen Reader Keypad" loading="lazy" decoding="async"></div>
             <h2>IBM Screen Reader Keypad</h2>
             <p class="gear-part">Part No. 1393387</p>
           </a>
         </article>
-        <article class="gear-item">
+        <article class="gear-item" data-category="keypads">
           <a class="gear-link" href="/gear/6018110/">
             <div class="gear-frame"><img src="/assets/gear/6018110/6018110-front.jpg" width="1762" height="1341" alt="IBM 3290 Information Panel 25-Key Program Function Keypad" loading="lazy" decoding="async"></div>
             <h2>IBM 3290 Information Panel 25-Key Program Function Keypad</h2>
             <p class="gear-part">Part No. 6018110</p>
           </a>
         </article>
-        <article class="gear-item">
+        <article class="gear-item" data-category="keyboards">
           <a class="gear-link" href="/gear/6248412/">
             <div class="gear-frame"><img src="/assets/gear/6248412/6248412-front.jpg" width="1882" height="1412" alt="IBM 5080 Graphics System Alphanumeric Keyboard" loading="lazy" decoding="async"></div>
             <h2>IBM 5080 Graphics System Alphanumeric Keyboard</h2>
             <p class="gear-part">Part No. 6248412</p>
           </a>
         </article>
-        <article class="gear-item">
+        <article class="gear-item" data-category="keyboards">
           <a class="gear-link" href="/gear/rpq-d02275/">
             <div class="gear-frame"><img src="/assets/gear/rpq-d02275/rpq-d02275-front.jpg" width="2119" height="1590" alt="IBM 4978 Display Station Data Entry Large Keyboard" loading="lazy" decoding="async"></div>
             <h2>IBM 4978 Display Station Data Entry Large Keyboard</h2>
             <p class="gear-part">RPQ D02275</p>
           </a>
         </article>
-        <article class="gear-item">
+        <article class="gear-item" data-category="keypads">
           <a class="gear-link" href="/gear/6246799/">
             <div class="gear-frame"><img src="/assets/gear/6246799/6246799-front.jpg" width="1931" height="1448" alt="IBM 5080 Graphics System Lighted Program Function Keyboard" loading="lazy" decoding="async"></div>
             <h2>IBM 5080 Graphics System Lighted Program Function Keyboard</h2>
