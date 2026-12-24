@@ -22,10 +22,7 @@ body {
   background: var(--paper);
   color: var(--green);
 
-  font-family:
-    Georgia,
-    "Times New Roman",
-    serif;
+  font-family: "Times New Roman", Times, serif;
 
   line-height: 1.45;
 }
