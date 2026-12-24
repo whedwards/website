@@ -6,18 +6,9 @@
   font-display: swap;
 }
 
-@font-face {
-  font-family: "STIX Two Text";
-  src: url("/assets/fonts/STIXTwoText-Variable.ttf") format("truetype");
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
-}
-
 :root {
   --paper: #fbfaf6;
   --green: #244032;
-  --cream: #f3efe4;
   --muted: #657168;
   --line: rgba(36, 64, 50, .22);
 }
@@ -624,87 +615,6 @@ main {
 
 
 /* ========================================
-   BOARD
-   ======================================== */
-
-.board-grid {
-  display: grid;
-
-  grid-template-columns:
-    repeat(
-      12,
-      1fr
-    );
-
-  gap:
-    34px
-    26px;
-
-  align-items: start;
-}
-
-.board-item {
-  margin: 0;
-
-  grid-column:
-    span 4;
-}
-
-.board-item.tall {
-  grid-column:
-    span 3;
-}
-
-.board-item.wide {
-  grid-column:
-    span 5;
-}
-
-.board-item.small {
-  grid-column:
-    span 2;
-
-  margin-top: 80px;
-}
-
-.board-placeholder {
-  aspect-ratio: 4 / 3;
-
-  display: grid;
-  place-items: center;
-
-  border:
-    1px solid
-    var(--line);
-
-  color:
-    var(--muted);
-
-  background:
-    rgba(
-      255,
-      255,
-      255,
-      .25
-    );
-
-  font-style: italic;
-}
-
-.tall .board-placeholder {
-  aspect-ratio: 3 / 4;
-}
-
-.wide .board-placeholder {
-  aspect-ratio: 16 / 10;
-}
-
-.small .board-placeholder {
-  aspect-ratio: 1;
-}
-
-
-/* ========================================
    WORK / ABOUT
    ======================================== */
 
@@ -712,45 +622,6 @@ main {
   max-width: 760px;
 }
 
-.work-list article {
-  display: grid;
-
-  grid-template-columns:
-    70px
-    1fr;
-
-  gap: 22px;
-
-  padding:
-    18px
-    0;
-
-  border-top:
-    1px solid
-    var(--line);
-}
-
-.work-list h2,
-.work-list p {
-  margin: 0;
-}
-
-.work-list h2 {
-  font-size: 17px;
-  font-weight: normal;
-}
-
-.work-list p {
-  margin-top: 4px;
-
-  color:
-    var(--muted);
-}
-
-.year {
-  color:
-    var(--muted);
-}
 
 
 /* ========================================
@@ -794,30 +665,6 @@ main {
     font-size: 15.5px;
   }
 
-  .board-grid {
-    grid-template-columns:
-      1fr
-      1fr;
-
-    gap:
-      24px
-      16px;
-  }
-
-  .board-item,
-  .board-item.tall,
-  .board-item.wide,
-  .board-item.small {
-    grid-column:
-      span 1;
-
-    margin-top: 0;
-  }
-
-  .board-item.wide {
-    grid-column:
-      1 / -1;
-  }
 
 }
 
