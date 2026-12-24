@@ -782,8 +782,10 @@ main {
   align-self: end;
   justify-self: end;
   display: flex;
+  flex-direction: column;
   align-items: flex-end;
   justify-content: flex-end;
+  gap: 3px;
   width: 232px;
   height: 104px;
   padding: 14px 16px;
