@@ -16,6 +16,9 @@ html {
 
 body {
   margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   background: var(--paper);
   color: var(--green);
 
@@ -500,6 +503,26 @@ button {
   white-space: nowrap;
 }
 
+
+main {
+  flex: 1;
+  min-width: 0;
+}
+
+.interior-page .content-section {
+  margin-top: 72px;
+}
+
+.page-title {
+  margin-top: 0;
+  font-weight: normal;
+}
+
+@media (max-width: 760px) {
+  .interior-page .content-section {
+    margin-top: 52px;
+  }
+}
 
 /* ========================================
    GENERAL CONTENT

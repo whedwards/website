@@ -774,6 +774,14 @@
     tick();
     setInterval(tick, 1000);
 
+    // Links from the other pages can open Home at a specific location.
+    const requestedPlace = new URLSearchParams(window.location.search).get("place");
+
+    if (requestedPlace && Object.prototype.hasOwnProperty.call(places, requestedPlace)) {
+      setPlace(requestedPlace);
+      return;
+    }
+
     const initialPlace = await determineInitialPlace();
 
     // Never override an explicit selection made during the IP lookup.
