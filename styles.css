@@ -798,9 +798,16 @@ main {
   }
 
 
-  .hero {
-    margin-top: 52px;
-    margin-bottom: 110px;
+  .home-landing > main {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .home-landing .hero {
+    width: min(620px, calc(100% - 28px));
+    margin: 24px auto;
   }
 
   .home-title {
@@ -809,12 +816,9 @@ main {
     font-size: 24px;
   }
 
-  .postcard {
-    width:
-      min(
-        94vw,
-        620px
-      );
+  .home-landing .postcard {
+    width: 100%;
+    max-width: 620px;
   }
 
   .clock-line {
