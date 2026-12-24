@@ -147,7 +147,7 @@
 .gear-reference { margin: 14px 0 0; font-size: 13px; color: var(--muted); }
 
   
-/* Test Public Sans on Gear content without changing the shared navigation. */
+/* Times typography for the Gear catalogue. */
 .gear-section {
-  font-family: "Public Sans", Arial, sans-serif;
+  font-family: "Times New Roman", Times, serif;
 }
