@@ -129,3 +129,85 @@
 }
 
 /* Gear uses the shared site typography. */
+
+/* Scanned ephemera shares the collection grid but retains its physical aspect ratio. */
+.ephemera-card {
+  appearance: none;
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--card-ratio, 2040 / 1320);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  perspective: 1000px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.ephemera-card:focus-visible {
+  outline: 1px solid var(--green);
+  outline-offset: 4px;
+}
+.ephemera-card[aria-busy="true"] {
+  cursor: progress;
+}
+.ephemera-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform .42s cubic-bezier(.2, .68, .22, 1);
+}
+.ephemera-card.is-flipped .ephemera-inner {
+  transform: rotateY(180deg);
+}
+.ephemera-face {
+  display: block;
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.ephemera-back {
+  transform: rotateY(180deg);
+}
+.ephemera-face img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.ephemera-postcard .ephemera-front img {
+  filter: saturate(var(--postcard-saturation)) contrast(var(--postcard-contrast));
+}
+.ephemera-item h2 {
+  margin: 10px 0 2px;
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: normal;
+}
+.ephemera-status {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 12px);
+  padding: 4px 8px;
+  color: var(--green);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  font: 12px/1.3 "Source Serif 4", Georgia, serif;
+}
+@media (max-width: 760px) {
+  .ephemera-item h2 {
+    font-size: 14px;
+    margin-top: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ephemera-inner {
+    transition: none;
+  }
+}
