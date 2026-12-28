@@ -10,8 +10,8 @@
     const base = `/assets/postcards/${city}/${slug}`;
     return {
       title,
-      front: `${base}-front.webp`,
-      back: `${base}-back.webp`
+      front: `${base}-front.webp?v=web1440`,
+      back: `${base}-back.webp?v=web1440`
     };
   }
 
@@ -102,7 +102,6 @@
     document.getElementById("place-toggle");
 
   let userSelectedPlace = false;
-  let colorPreview = null;
 
 
   /*
@@ -199,7 +198,7 @@
 
     const signature =
       cards
-        .map(card => card.front)
+        .map(card => card.front.split("?")[0])
         .join("|");
 
 
@@ -313,7 +312,7 @@
     if (!sessionCards[placeKey]) {
 
       sessionCards[placeKey] =
-        colorPreview ? places[placeKey].cards[0] : drawNextCard(placeKey);
+        drawNextCard(placeKey);
 
     }
 
@@ -450,7 +449,6 @@
     const render = ++renderNumber;
     const place = places[activePlace];
     const selected = getCardForSession(activePlace);
-    if (colorPreview) colorPreview.showCard(selected, activePlace);
 
     // Show a new pair only after its image has decoded, and prevent flipping
     // until both faces are ready. Only this city's chosen pair is requested.
@@ -698,177 +696,11 @@
   */
 
 
-  /* Opt-in color proofing; does not change the original scans or shuffle decks. */
-  function setupColorPreview() {
-    if (new URLSearchParams(window.location.search).get("color") !== "preview") return null;
-    const url = new URL(window.location.href);
-
-    const choices = Object.entries(places).flatMap(([placeKey, place]) =>
-      place.cards.map(item => ({
-        placeKey, item, slug: item.front.split("/").pop().replace("-front.webp", "")
-      }))
-    );
-    const initial = choices.find(choice => choice.slug === url.searchParams.get("card"))
-      || choices.find(choice => choice.slug === "lake-storey");
-
-    const style = document.createElement("style");
-    style.textContent = `
-      .postcard-color-proof .postcard-front img {
-        filter: saturate(var(--proof-sat, 100%)) contrast(var(--proof-contrast, 100%))
-          drop-shadow(0 9px 11px rgba(20, 32, 25, .13));
-        transition: none;
-      }
-      #postcard-color-panel {
-        position: fixed;
-        z-index: 25;
-        bottom: 16px;
-        left: 16px;
-        padding: 10px 14px 12px;
-        width: min(290px, calc(100% - 32px));
-        background: var(--paper);
-        color: var(--green);
-        border: 1px solid var(--line);
-        box-shadow: 0 4px 16px rgba(20, 32, 25, .08);
-        font-size: 14px;
-      }
-      #postcard-color-panel summary { cursor: pointer; font-weight: 600; }
-      #postcard-color-panel select {
-        width: 100%; margin: 8px 0; padding: 4px;
-        font: inherit; color: inherit; background: var(--paper); border: 1px solid var(--line);
-      }
-      #postcard-color-panel label {
-        display: flex; justify-content: space-between; gap: 8px;
-      }
-      #postcard-color-panel output { font-variant-numeric: tabular-nums; }
-      #postcard-color-panel input[type="range"] {
-        display: block; width: 100%; margin: 3px 0 8px;
-        accent-color: var(--green); cursor: pointer;
-      }
-      #postcard-color-panel .proof-actions {
-        display: flex; flex-wrap: wrap; justify-content: space-between; gap: 5px 8px;
-      }
-      #postcard-color-panel button, #postcard-color-panel a {
-        color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 3px;
-        padding: 0; border: 0; background: none; cursor: pointer;
-      }
-      #postcard-color-panel :focus-visible { outline: 1px solid var(--green); outline-offset: 3px; }
-      @media (max-width: 650px) {
-        #postcard-color-panel { bottom: 8px; left: 8px; width: min(270px, calc(100% - 16px)); }
-      }
-    `;
-    document.head.append(style);
-    document.body.classList.add("postcard-color-proof");
-
-    const panel = document.createElement("details");
-    panel.id = "postcard-color-panel";
-    panel.open = true;
-    panel.innerHTML = `
-      <summary>Postcard color preview</summary>
-      <select aria-label="Choose postcard" id="proof-card"></select>
-      <label for="proof-sat">Saturation <output id="proof-sat-value"></output></label>
-      <input type="range" id="proof-sat" min="80" max="150" step="1">
-      <label for="proof-contrast">Contrast <output id="proof-contrast-value"></output></label>
-      <input type="range" id="proof-contrast" min="90" max="125" step="1">
-      <div class="proof-actions">
-        <button type="button" id="proof-original" aria-pressed="false">Show original</button>
-        <button type="button" id="proof-reset">Reset</button>
-        <a id="proof-exit" href="/">Exit preview</a>
-      </div>
-    `;
-    document.body.append(panel);
-    const select = panel.querySelector("#proof-card");
-    for (const choice of choices) {
-      const option = document.createElement("option");
-      option.value = choice.slug;
-      option.textContent = places[choice.placeKey].shortName + " — " + choice.item.title;
-      select.append(option);
-    }
-    const sat = panel.querySelector("#proof-sat");
-    const contrast = panel.querySelector("#proof-contrast");
-    const satValue = panel.querySelector("#proof-sat-value");
-    const contrastValue = panel.querySelector("#proof-contrast-value");
-    const original = panel.querySelector("#proof-original");
-    const baseline = { sat: 120, contrast: 108 };
-    let showingOriginal = false;
-
-    function readValue(key, fallback, control) {
-      const raw = url.searchParams.get(key);
-      const parsed = raw && raw.trim() ? Number(raw) : fallback;
-      return Number.isFinite(parsed)
-        ? Math.max(Number(control.min), Math.min(Number(control.max), Math.round(parsed)))
-        : fallback;
-    }
-
-    sat.value = String(readValue("sat", baseline.sat, sat));
-    contrast.value = String(readValue("contrast", baseline.contrast, contrast));
-
-    const exitUrl = new URL(url);
-    for (const key of ["color", "sat", "contrast", "card", "place"]) exitUrl.searchParams.delete(key);
-    panel.querySelector("#proof-exit").href = exitUrl.pathname + exitUrl.search + exitUrl.hash;
-
-    function saveUrl() {
-      window.history.replaceState(window.history.state, "", url);
-    }
-
-    function update() {
-      document.body.style.setProperty("--proof-sat", (showingOriginal ? 100 : sat.value) + "%");
-      document.body.style.setProperty("--proof-contrast", (showingOriginal ? 100 : contrast.value) + "%");
-      satValue.textContent = sat.value + "%";
-      contrastValue.textContent = contrast.value + "%";
-      original.textContent = showingOriginal ? "Show adjusted" : "Show original";
-      original.setAttribute("aria-pressed", String(showingOriginal));
-      url.searchParams.set("sat", sat.value);
-      url.searchParams.set("contrast", contrast.value);
-      saveUrl();
-    }
-    for (const control of [sat, contrast]) control.addEventListener("input", () => {
-      showingOriginal = false;
-      update();
-    });
-    original.addEventListener("click", () => {
-      showingOriginal = !showingOriginal;
-      update();
-    });
-    panel.querySelector("#proof-reset").addEventListener("click", () => {
-      sat.value = "100";
-      contrast.value = "100";
-      showingOriginal = false;
-      update();
-    });
-    select.addEventListener("change", () => {
-      const chosen = choices.find(choice => choice.slug === select.value);
-      if (!chosen) return;
-      sessionCards[chosen.placeKey] = chosen.item;
-      setPlace(chosen.placeKey);
-    });
-
-    update();
-    return {
-      initial,
-      showCard(card, placeKey) {
-        const choice = choices.find(option => option.item === card);
-        if (!choice) return;
-        select.value = choice.slug;
-        url.searchParams.set("card", choice.slug);
-        url.searchParams.set("place", placeKey);
-        saveUrl();
-      }
-    };
-  }
-
   async function initialize() {
 
     // Display a clock immediately, even while the IP lookup runs.
     tick();
     setInterval(tick, 1000);
-
-    colorPreview = setupColorPreview();
-    if (colorPreview) {
-      const { placeKey, item } = colorPreview.initial;
-      sessionCards[placeKey] = item;
-      setPlace(placeKey);
-      return;
-    }
 
     // Links from the other pages can open Home at a specific location.
     const requestedPlace = new URLSearchParams(window.location.search).get("place");

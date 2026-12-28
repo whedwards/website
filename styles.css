@@ -10,8 +10,6 @@
   --paper: #fdfdfc;
   --green: #1e5737;
   --line: rgba(30, 87, 55, .22);
-  --postcard-saturation: 120%;
-  --postcard-contrast: 108%;
 }
 
 * {
@@ -255,7 +253,7 @@ button {
 .postcard {
   width: min(600px, 88vw);
 
-  aspect-ratio: 2040 / 1320;
+  aspect-ratio: 1440 / 932;
 
   margin: 0;
   padding: 0;
@@ -326,10 +324,6 @@ button {
 
   object-fit: contain;
   filter: drop-shadow(0 9px 11px rgba(20, 32, 25, .13));
-}
-
-.postcard-front img {
-  filter: saturate(var(--postcard-saturation)) contrast(var(--postcard-contrast)) drop-shadow(0 9px 11px rgba(20, 32, 25, .13));
 }
 
 .postcard-back {
