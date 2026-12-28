@@ -79,7 +79,7 @@
     ? category
     : "all";
   const heading = document.getElementById("gear-title");
-  const titles = { all: "Gear", keyboards: "Keyboards", keypads: "Keypads" };
+  const titles = { all: "Collections", keyboards: "Keyboards", keypads: "Keypads" };
 
   grid.querySelectorAll(".gear-item").forEach((item) => {
     item.hidden = selected !== "all" && item.dataset.category !== selected;
