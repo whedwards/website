@@ -11,7 +11,7 @@
       height: auto;
       min-height: 64px;
       display: grid;
-      grid-template-columns: 1fr minmax(0, 600px) 1fr;
+      grid-template-columns: 1fr minmax(0, 390px) 1fr;
       align-items: end;
       gap: 12px;
       padding: 14px 16px;
@@ -21,13 +21,13 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       min-width: 0;
     }
     .dymo-preview .dymo-labels img {
       display: block;
       width: auto;
-      height: 21.4px;
+      height: 13.9px;
     }
     .dymo-preview .dymo-contact-links {
       grid-column: 3;
@@ -50,13 +50,13 @@
         grid-row: 2;
       }
     }
-    @media (max-width: 640px) {
+    @media (max-width: 425px) {
       .dymo-preview .dymo-labels {
         flex-direction: column;
         gap: 4px;
       }
       .dymo-preview .dymo-labels img {
-        height: 19px;
+        height: 13.9px;
         max-width: 100%;
         object-fit: contain;
       }
