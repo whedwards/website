@@ -322,123 +322,8 @@ button {
 }
 
 
-/* ========================================
-   SUBTLE CORNER LIFT
-   ======================================== */
-
-/*
-  This appears only on devices that actually
-  have a mouse/trackpad hover state.
-
-  It doesn't bend or warp the whole photograph.
-  It just suggests the top-right corner has
-  lifted slightly from the surface.
-*/
-
+/* Subtle shadow cue on hover; keep the card completely flat. */
 @media (hover: hover) and (pointer: fine) {
-
-  .postcard-face::before,
-  .postcard-face::after {
-    content: "";
-
-    position: absolute;
-
-    top: 2.3%;
-    right: 1.4%;
-
-    width: 25px;
-    height: 25px;
-
-    pointer-events: none;
-
-    opacity: 0;
-
-    transform-origin: top right;
-
-    transition:
-      opacity .16s ease,
-      transform .16s ease;
-  }
-
-
-  /*
-    Tiny shadow beneath the lifted corner.
-  */
-
-  .postcard-face::before {
-    z-index: 2;
-
-    clip-path:
-      polygon(
-        100% 0,
-        0 0,
-        100% 100%
-      );
-
-    background:
-      linear-gradient(
-        135deg,
-        rgba(30, 26, 20, .17),
-        rgba(30, 26, 20, 0)
-      );
-
-    filter: blur(2px);
-
-    transform:
-      translate(
-        2px,
-        2px
-      );
-  }
-
-
-  /*
-    The visible underside of the little fold.
-  */
-
-  .postcard-face::after {
-    z-index: 3;
-
-    clip-path:
-      polygon(
-        100% 0,
-        0 0,
-        100% 100%
-      );
-
-    background:
-      linear-gradient(
-        135deg,
-        #f7f2e8 0%,
-        #e8dfcf 100%
-      );
-
-    border-left:
-      1px solid
-      rgba(70, 59, 43, .10);
-
-    transform:
-      perspective(180px)
-      rotateX(0deg)
-      rotateY(0deg);
-  }
-
-
-  .postcard:enabled:hover .postcard-face::before,
-  .postcard:enabled:hover .postcard-face::after {
-    opacity: 1;
-  }
-
-
-  .postcard:enabled:hover .postcard-face::after {
-    transform:
-      perspective(180px)
-      rotateX(13deg)
-      rotateY(-13deg)
-      translate(-1px, 1px);
-  }
-
-
   .postcard:enabled:hover .postcard-face img {
     filter:
       drop-shadow(
@@ -643,9 +528,7 @@ main {
     scroll-behavior: auto;
   }
 
-  .postcard-inner,
-  .postcard-face::before,
-  .postcard-face::after {
+  .postcard-inner {
     transition: none;
   }
 
