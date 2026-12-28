@@ -232,7 +232,7 @@ button {
   margin:
     0
     0
-    4px;
+    6px;
 
   font-size: 33px;
   font-weight: 600;
@@ -344,7 +344,7 @@ button {
 
 .clock-line {
   margin:
-    4px
+    6px
     0
     0;
 
@@ -502,7 +502,7 @@ main {
   }
 
   .home-title {
-    margin-bottom: 4px;
+    margin-bottom: 6px;
 
     font-size: 27px;
   }
