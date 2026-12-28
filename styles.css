@@ -273,7 +273,8 @@ button {
 
   transform-style: preserve-3d;
 
-  transition: transform .72s cubic-bezier(.2, .68, .22, 1);
+  will-change: transform;
+  transition: transform .42s cubic-bezier(.2, .68, .22, 1);
 }
 
 .postcard.is-flipped .postcard-inner {
@@ -305,11 +306,6 @@ button {
   -webkit-backface-visibility: hidden;
 }
 
-.postcard-front img {
-  --postcard-saturation: 120%;
-  --postcard-contrast: 108%;
-}
-
 .postcard-front img,
 .postcard-back-image {
   display: block;
@@ -318,30 +314,17 @@ button {
   height: 100%;
 
   object-fit: contain;
-  filter: saturate(var(--postcard-saturation, 100%)) contrast(var(--postcard-contrast, 100%))
-    drop-shadow(0 9px 11px rgba(20, 32, 25, .13));
-  transition: filter .18s ease;
+  filter: drop-shadow(0 9px 11px rgba(20, 32, 25, .13));
+}
+
+.postcard-front img {
+  filter: saturate(120%) contrast(108%) drop-shadow(0 9px 11px rgba(20, 32, 25, .13));
 }
 
 .postcard-back {
   transform: rotateY(180deg);
 }
 
-
-/* Subtle shadow cue on hover; keep the card completely flat. */
-@media (hover: hover) and (pointer: fine) {
-  .postcard:enabled:hover .postcard-face img {
-    filter:
-      saturate(var(--postcard-saturation, 100%))
-      contrast(var(--postcard-contrast, 100%))
-      drop-shadow(
-        0
-        11px
-        13px
-        rgba(20, 32, 25, .15)
-      );
-  }
-}
 
 
 /* ========================================
@@ -537,6 +520,7 @@ main {
   }
 
   .postcard-inner {
+    will-change: auto;
     transition: none;
   }
 

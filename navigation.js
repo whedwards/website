@@ -32,7 +32,7 @@
       if (!disclosure.matches(":hover") && !dropdown.contains(document.activeElement)) {
         disclosure.open = false;
       }
-    }, 180);
+    }, 120);
   });
 
   // A pointer click on an already-hovered trigger should not close the panel.

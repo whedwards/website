@@ -39,7 +39,8 @@
   width: 100%;
   height: 100%;
   transform-style: preserve-3d;
-  transition: transform .72s cubic-bezier(.2, .68, .22, 1);
+  will-change: transform;
+  transition: transform .42s cubic-bezier(.2, .68, .22, 1);
 }
 
 .id-card.is-flipped .id-card-inner {
@@ -87,6 +88,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .id-card-inner {
+    will-change: auto;
     transition: none;
   }
 }

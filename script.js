@@ -597,7 +597,27 @@
     quiet fallback.
   */
 
+  // Cache only the selected city, not the visitor's coordinates or IP address.
+  const locationCacheKey = "whe-city-lookup-v1";
+  const readCachedPlace = () => {
+    try {
+      const cached = JSON.parse(localStorage.getItem(locationCacheKey));
+      if (cached && cached.expires > Date.now() && Object.prototype.hasOwnProperty.call(places, cached.place)) {
+        return cached.place;
+      }
+    } catch { /* Storage may be unavailable in private browsers. */ }
+    return null;
+  };
+  const cachePlace = (place, minutes) => {
+    try {
+      localStorage.setItem(locationCacheKey, JSON.stringify({ place, expires: Date.now() + minutes * 60000 }));
+    } catch { /* The location still works without local storage. */ }
+    return place;
+  };
+
   async function determineInitialPlace() {
+    const cachedPlace = readCachedPlace();
+    if (cachedPlace) return cachedPlace;
 
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 1800);
@@ -627,7 +647,7 @@
         typeof data.longitude !== "number"
       ) {
 
-        return "galesburg";
+        return cachePlace("galesburg", 2);
 
       }
 
@@ -657,17 +677,12 @@
         );
 
 
-      return (
-        distanceToStanford <
-        distanceToGalesburg
-      )
-        ? "stanford"
-        : "galesburg";
+      return cachePlace(distanceToStanford < distanceToGalesburg ? "stanford" : "galesburg", 30);
 
 
     } catch {
 
-      return "galesburg";
+      return cachePlace("galesburg", 2);
 
     } finally {
       clearTimeout(timeout);
@@ -702,12 +717,6 @@
         filter: saturate(var(--proof-sat, 100%)) contrast(var(--proof-contrast, 100%))
           drop-shadow(0 9px 11px rgba(20, 32, 25, .13));
         transition: none;
-      }
-      @media (hover: hover) and (pointer: fine) {
-        .postcard-color-proof .postcard:enabled:hover .postcard-front img {
-          filter: saturate(var(--proof-sat, 100%)) contrast(var(--proof-contrast, 100%))
-            drop-shadow(0 11px 13px rgba(20, 32, 25, .15));
-        }
       }
       #postcard-color-panel {
         position: fixed;
