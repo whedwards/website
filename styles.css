@@ -305,6 +305,11 @@ button {
   -webkit-backface-visibility: hidden;
 }
 
+.postcard-front img {
+  --postcard-saturation: 120%;
+  --postcard-contrast: 108%;
+}
+
 .postcard-front img,
 .postcard-back-image {
   display: block;
@@ -313,7 +318,8 @@ button {
   height: 100%;
 
   object-fit: contain;
-  filter: drop-shadow(0 9px 11px rgba(20, 32, 25, .13));
+  filter: saturate(var(--postcard-saturation, 100%)) contrast(var(--postcard-contrast, 100%))
+    drop-shadow(0 9px 11px rgba(20, 32, 25, .13));
   transition: filter .18s ease;
 }
 
@@ -326,6 +332,8 @@ button {
 @media (hover: hover) and (pointer: fine) {
   .postcard:enabled:hover .postcard-face img {
     filter:
+      saturate(var(--postcard-saturation, 100%))
+      contrast(var(--postcard-contrast, 100%))
       drop-shadow(
         0
         11px

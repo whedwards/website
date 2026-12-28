@@ -779,7 +779,7 @@
     const satValue = panel.querySelector("#proof-sat-value");
     const contrastValue = panel.querySelector("#proof-contrast-value");
     const original = panel.querySelector("#proof-original");
-    const baseline = { sat: 115, contrast: 108 };
+    const baseline = { sat: 120, contrast: 108 };
     let showingOriginal = false;
 
     function readValue(key, fallback, control) {
