@@ -4,81 +4,46 @@
     ========================================
     POSTCARD COLLECTIONS
     ========================================
-
-    Right now we only have one actual postcard
-    image.
-
-    When your cards come back, we'll change
-    these arrays to five front/back pairs for
-    each city.
-
-    Example later:
-
-    {
-      front: "assets/postcards/galesburg/1-front.png",
-      back: "assets/postcards/galesburg/1-back.png"
-    }
-
   */
 
+  function card(city, slug, title) {
+    const base = `/assets/postcards/${city}/${slug}`;
+    return {
+      title,
+      front: `${base}-front.webp`,
+      back: `${base}-back.webp`
+    };
+  }
+
   const places = {
-
     galesburg: {
-
       name: "Galesburg, Illinois",
       shortName: "Galesburg",
-
       tz: "America/Chicago",
-
       lat: 40.9478,
       lon: -90.3712,
-
       cards: [
-
-        {
-          front: "assets/galesburg-front.png",
-
-          /*
-            null means use the temporary
-            postcard-back drawing for now.
-          */
-          back: null
-        }
-
+        card("galesburg", "courthouse", "Knox County Courthouse"),
+        card("galesburg", "east-main", "East Main Street"),
+        card("galesburg", "lake-storey", "Lake Storey"),
+        card("galesburg", "train", "Denver Zephyr at the C. B. & Q. station"),
+        card("galesburg", "old-main", "Old Main, Knox College")
       ]
-
     },
-
-
     stanford: {
-
       name: "Stanford, California",
       shortName: "Stanford",
-
       tz: "America/Los_Angeles",
-
       lat: 37.4275,
       lon: -122.1697,
-
       cards: [
-
-        /*
-          Temporary placeholder.
-
-          We can replace this with the real
-          Stanford cards when you photograph
-          them.
-        */
-
-        {
-          front: "assets/galesburg-front.png",
-          back: null
-        }
-
+        card("stanford", "library", "Stanford University Library"),
+        card("stanford", "old-union", "Stanford Union"),
+        card("stanford", "arcade", "Memorial Church through the arcade"),
+        card("stanford", "memorial-church", "Memorial Church"),
+        card("stanford", "arches", "Arches in Memorial Court")
       ]
-
     }
-
   };
 
 
@@ -125,8 +90,10 @@
   const backImage =
     document.getElementById("back-image");
 
-  const backPlaceholder =
-    document.getElementById("back-placeholder");
+  const frontFace = frontImage.closest(".postcard-face");
+  const backFace = backImage.closest(".postcard-face");
+
+  let renderNumber = 0;
 
   const clock =
     document.getElementById("clock");
@@ -256,7 +223,9 @@
       !deckData ||
       deckData.signature !== signature ||
       !Array.isArray(deckData.order) ||
-      deckData.order.length === 0;
+      deckData.order.length === 0 ||
+      deckData.order.some(index => !Number.isInteger(index) || index < 0 || index >= cards.length) ||
+      new Set(deckData.order).size !== deckData.order.length;
 
 
     /*
@@ -281,10 +250,13 @@
         Not strictly required, but nicer.
       */
 
-      const previousCard =
-        Number(
-          localStorage.getItem(lastKey)
-        );
+      let previousCard = null;
+      try {
+        const saved = localStorage.getItem(lastKey);
+        if (saved !== null) previousCard = Number(saved);
+      } catch {
+        // The in-memory session still works when browser storage is unavailable.
+      }
 
 
       if (
@@ -316,16 +288,12 @@
       deckData.order.shift();
 
 
-    localStorage.setItem(
-      deckKey,
-      JSON.stringify(deckData)
-    );
-
-
-    localStorage.setItem(
-      lastKey,
-      String(cardIndex)
-    );
+    try {
+      localStorage.setItem(deckKey, JSON.stringify(deckData));
+      localStorage.setItem(lastKey, String(cardIndex));
+    } catch {
+      // Without browser storage, select a fresh card on the next page load.
+    }
 
 
     return cards[cardIndex];
@@ -470,74 +438,46 @@
     ========================================
   */
 
-  function renderPlace() {
+  function setFlipped(flipped) {
+    postcard.classList.toggle("is-flipped", flipped);
+    postcard.setAttribute("aria-pressed", String(flipped));
+    frontFace.setAttribute("aria-hidden", String(flipped));
+    backFace.setAttribute("aria-hidden", String(!flipped));
+  }
 
-    const place =
-      places[activePlace];
+  async function renderPlace() {
+    const render = ++renderNumber;
+    const place = places[activePlace];
+    const selected = getCardForSession(activePlace);
 
-    const card =
-      getCardForSession(activePlace);
+    // Show a new pair only after its image has decoded, and prevent flipping
+    // until both faces are ready. Only this city's chosen pair is requested.
+    postcard.disabled = true;
+    postcard.setAttribute("aria-busy", "true");
+    setFlipped(false);
+    postcard.setAttribute("aria-label", `Turn ${selected.title} postcard over`);
 
-
-    /*
-      Front
-    */
-
-    frontImage.src =
-      card.front;
-
-    frontImage.alt =
-      `Vintage linen postcard from ${place.name}`;
-
-
-    /*
-      Real back image, when available.
-    */
-
-    if (card.back) {
-
-      backImage.src =
-        card.back;
-
-      backImage.alt =
-        `Back of mailed postcard from ${place.name}`;
-
-      backImage.hidden =
-        false;
-
-      backPlaceholder.hidden =
-        true;
-
-    } else {
-
-      backImage.hidden =
-        true;
-
-      backPlaceholder.hidden =
-        false;
-
-    }
-
-
-    /*
-      Whenever city changes, show the front.
-    */
-
-    postcard.classList.remove(
-      "is-flipped"
-    );
-
-
-    postcard.setAttribute(
-      "aria-label",
-      `Turn ${place.name} postcard over`
-    );
-
+    frontImage.src = selected.front;
+    frontImage.alt = `${selected.title}, vintage linen postcard from ${place.name}`;
+    backImage.src = selected.back;
+    backImage.alt = `Mailed back of ${selected.title} postcard`;
 
     updatePlaceSwitch();
-
     tick();
 
+    const frontReady = frontImage.decode().then(() => true, () => false);
+    const backReady = backImage.decode().then(() => true, () => false);
+
+    const frontLoaded = await frontReady;
+    if (render !== renderNumber) return;
+
+    if (frontLoaded) postcard.classList.add("has-front");
+    else postcard.classList.remove("has-front");
+
+    const backLoaded = await backReady;
+    if (render !== renderNumber) return;
+    postcard.setAttribute("aria-busy", "false");
+    postcard.disabled = !(frontLoaded && backLoaded);
   }
 
 
@@ -553,9 +493,8 @@
       return;
     }
 
-    activePlace =
-      placeKey;
-
+    activePlace = placeKey;
+    postcard.classList.remove("has-front");
     renderPlace();
 
   }
@@ -571,9 +510,9 @@
     "click",
     () => {
 
-      postcard.classList.toggle(
-        "is-flipped"
-      );
+      if (!postcard.disabled) {
+        setFlipped(!postcard.classList.contains("is-flipped"));
+      }
 
     }
   );
@@ -658,11 +597,15 @@
 
   async function determineInitialPlace() {
 
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 1800);
+
     try {
 
       const response =
         await fetch(
-          "https://ipwho.is/"
+          "https://ipwho.is/",
+          { signal: controller.signal }
         );
 
 
@@ -724,6 +667,8 @@
 
       return "galesburg";
 
+    } finally {
+      clearTimeout(timeout);
     }
 
   }

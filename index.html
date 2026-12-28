@@ -12,7 +12,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 
-  <link rel="stylesheet" href="/styles.css?v=20261224-9">
+  <link rel="stylesheet" href="/styles.css?v=20261228-postcards">
   <script src="/navigation.js?v=3" defer></script>
 </head>
 
@@ -54,6 +54,9 @@
           id="postcard"
           type="button"
           aria-label="Turn postcard over"
+          aria-pressed="false"
+          aria-busy="true"
+          disabled
         >
 
           <span class="postcard-inner">
@@ -63,54 +66,26 @@
 
               <img
                 id="front-image"
-                src="/assets/galesburg-front.png"
-                alt="Vintage linen postcard from Galesburg"
+                alt=""
+                width="2040"
+                height="1320"
+                draggable="false"
               >
 
             </span>
 
 
             <!-- BACK -->
-            <span class="postcard-face postcard-back">
+            <span class="postcard-face postcard-back" aria-hidden="true">
 
-              <!--
-                This image stays hidden until a real back scan
-                is assigned in script.js.
-              -->
               <img
                 id="back-image"
                 class="postcard-back-image"
                 alt=""
-                hidden
+                width="2040"
+                height="1320"
+                draggable="false"
               >
-
-
-              <!--
-                Temporary stand-in until your real mailed
-                postcard backs are photographed.
-              -->
-              <span
-                id="back-placeholder"
-                class="back-paper"
-              >
-
-                <span class="back-top">
-                  POST CARD
-                </span>
-
-                <span class="back-divider"></span>
-
-                <span class="stamp-box">
-                  STAMP
-                </span>
-
-                <span class="message-lines"></span>
-
-                <span class="privacy-tape">
-                  address covered
-                </span>
-
-              </span>
 
             </span>
 
@@ -142,7 +117,7 @@
 
   </div>
 
-  <script src="/script.js?v=20261224-1"></script>
+  <script src="/script.js?v=20261228-postcards"></script>
 
 </body>
 

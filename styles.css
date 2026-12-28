@@ -244,7 +244,7 @@ button {
 .postcard {
   width: min(620px, 88vw);
 
-  aspect-ratio: 1.53;
+  aspect-ratio: 2040 / 1320;
 
   margin: 0;
   padding: 0;
@@ -273,21 +273,26 @@ button {
 
   transform-style: preserve-3d;
 
-  transition:
-    transform .72s cubic-bezier(.2, .68, .22, 1),
-    filter .18s ease;
-
-  filter:
-    drop-shadow(
-      0
-      9px
-      11px
-      rgba(20, 32, 25, .13)
-    );
+  transition: transform .72s cubic-bezier(.2, .68, .22, 1);
 }
 
 .postcard.is-flipped .postcard-inner {
   transform: rotateY(180deg);
+}
+
+/* Reserve the postcard footprint while the chosen image loads. */
+.postcard:not(.has-front) .postcard-inner {
+  visibility: hidden;
+  transition: none;
+}
+
+.postcard:disabled {
+  cursor: default;
+}
+
+.postcard:focus-visible {
+  outline: 1px solid var(--green);
+  outline-offset: 4px;
 }
 
 .postcard-face {
@@ -308,6 +313,8 @@ button {
   height: 100%;
 
   object-fit: contain;
+  filter: drop-shadow(0 9px 11px rgba(20, 32, 25, .13));
+  transition: filter .18s ease;
 }
 
 .postcard-back {
@@ -336,8 +343,8 @@ button {
 
     position: absolute;
 
-    top: 0;
-    right: 0;
+    top: 2.3%;
+    right: 1.4%;
 
     width: 25px;
     height: 25px;
@@ -417,13 +424,13 @@ button {
   }
 
 
-  .postcard:hover .postcard-face::before,
-  .postcard:hover .postcard-face::after {
+  .postcard:enabled:hover .postcard-face::before,
+  .postcard:enabled:hover .postcard-face::after {
     opacity: 1;
   }
 
 
-  .postcard:hover .postcard-face::after {
+  .postcard:enabled:hover .postcard-face::after {
     transform:
       perspective(180px)
       rotateX(13deg)
@@ -432,7 +439,7 @@ button {
   }
 
 
-  .postcard:hover .postcard-inner {
+  .postcard:enabled:hover .postcard-face img {
     filter:
       drop-shadow(
         0
@@ -441,134 +448,6 @@ button {
         rgba(20, 32, 25, .15)
       );
   }
-}
-
-
-/* ========================================
-   TEMPORARY POSTCARD BACK
-   ======================================== */
-
-.back-paper {
-  position: absolute;
-
-  inset: 2%;
-
-  background: #e9e0ca;
-
-  border:
-    1px solid
-    rgba(84, 68, 43, .25);
-
-  overflow: hidden;
-}
-
-.back-top {
-  position: absolute;
-
-  top: 8%;
-  left: 42%;
-
-  color: #786a52;
-
-  font-size:
-    clamp(
-      16px,
-      2vw,
-      25px
-    );
-
-  letter-spacing: .12em;
-}
-
-.back-divider {
-  position: absolute;
-
-  left: 49%;
-  top: 13%;
-  bottom: 9%;
-
-  border-left:
-    1px solid
-    rgba(94, 81, 61, .45);
-}
-
-.stamp-box {
-  position: absolute;
-
-  right: 6%;
-  top: 8%;
-
-  width: 17%;
-
-  aspect-ratio: 1.2;
-
-  display: grid;
-  place-items: center;
-
-  color: #8f816b;
-
-  font-size: 11px;
-
-  border:
-    1px solid
-    rgba(94, 81, 61, .45);
-}
-
-.message-lines {
-  position: absolute;
-
-  left: 7%;
-  top: 27%;
-
-  width: 34%;
-  height: 45%;
-
-  background:
-    repeating-linear-gradient(
-      to bottom,
-      transparent 0 20px,
-      rgba(101, 86, 65, .16) 21px
-    );
-}
-
-.privacy-tape {
-  position: absolute;
-
-  right: 8%;
-  top: 46%;
-
-  width: 34%;
-
-  padding:
-    12px
-    10px;
-
-  transform:
-    rotate(-1.5deg);
-
-  background: #d9c7a3;
-
-  color:
-    rgba(
-      74,
-      61,
-      44,
-      .55
-    );
-
-  font-family:
-    Arial,
-    sans-serif;
-
-  font-size: 11px;
-
-  text-align: center;
-
-  box-shadow:
-    0
-    1px
-    2px
-    rgba(67, 52, 33, .12);
 }
 
 
