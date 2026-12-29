@@ -1,5 +1,7 @@
 /* Flip full-size detail postcards; prepare the reverse after the front has loaded. */
 document.querySelectorAll(".ephemera-card").forEach(card => {
+  const inner = card.querySelector(".ephemera-inner");
+  let flipAngle = 0;
   const front = card.querySelector(".ephemera-front");
   const back = card.querySelector(".ephemera-back");
   const frontImage = front.querySelector("img");
@@ -25,7 +27,9 @@ document.querySelectorAll(".ephemera-card").forEach(card => {
     return pending;
   }
 
-  function setFlipped(flipped) {
+  function setFlipped(flipped, direction) {
+    flipAngle += direction * 180;
+    inner.style.transform = `rotateY(${flipAngle}deg)`;
     card.classList.toggle("is-flipped", flipped);
     card.setAttribute("aria-pressed", String(flipped));
     front.setAttribute("aria-hidden", String(flipped));
@@ -53,14 +57,17 @@ document.querySelectorAll(".ephemera-card").forEach(card => {
   });
   card.addEventListener("focus", () => { ensureReverse("high"); });
 
-  card.addEventListener("click", async () => {
+  card.addEventListener("click", async event => {
     if (busy) return;
+    // Keyboard activation has no click position; use the default direction.
+    const { left, width } = card.getBoundingClientRect();
+    const direction = event.detail === 0 || event.clientX < left + width / 2 ? 1 : -1;
     if (card.classList.contains("is-flipped")) {
-      setFlipped(false);
+      setFlipped(false, direction);
       return;
     }
     if (loaded) {
-      setFlipped(true);
+      setFlipped(true, direction);
       return;
     }
     busy = true;
@@ -73,7 +80,7 @@ document.querySelectorAll(".ephemera-card").forEach(card => {
     if (ready) {
       status.hidden = true;
       status.textContent = "";
-      setFlipped(true);
+      setFlipped(true, direction);
     } else {
       status.textContent = "Unable to load reverse. Try again.";
     }

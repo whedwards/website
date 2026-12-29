@@ -93,6 +93,8 @@
   const frontFace = frontImage.closest(".postcard-face");
   const backFace = backImage.closest(".postcard-face");
 
+  const postcardInner = postcard.querySelector(".postcard-inner");
+  let flipAngle = 0;
   let renderNumber = 0;
 
   const clock =
@@ -438,7 +440,9 @@
     ========================================
   */
 
-  function setFlipped(flipped) {
+  function setFlipped(flipped, direction = 0) {
+    flipAngle = direction ? flipAngle + direction * 180 : 0;
+    postcardInner.style.transform = `rotateY(${flipAngle}deg)`;
     postcard.classList.toggle("is-flipped", flipped);
     postcard.setAttribute("aria-pressed", String(flipped));
     frontFace.setAttribute("aria-hidden", String(flipped));
@@ -508,12 +512,13 @@
 
   postcard.addEventListener(
     "click",
-    () => {
-
+    event => {
       if (!postcard.disabled) {
-        setFlipped(!postcard.classList.contains("is-flipped"));
+        // Keyboard activation has no click position; use the default direction.
+        const { left, width } = postcard.getBoundingClientRect();
+        const direction = event.detail === 0 || event.clientX < left + width / 2 ? 1 : -1;
+        setFlipped(!postcard.classList.contains("is-flipped"), direction);
       }
-
     }
   );
 
