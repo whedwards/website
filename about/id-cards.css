@@ -76,7 +76,7 @@
 }
 
 .about-bio p + p {
-  margin-top: 16px;
+  margin-top: 18px;
 }
 
 @media (max-width: 760px) {
