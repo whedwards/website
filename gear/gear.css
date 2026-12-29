@@ -130,7 +130,13 @@
 
 /* Gear uses the shared site typography. */
 
-/* Scanned ephemera shares the collection grid but retains its physical aspect ratio. */
+/* Postcard thumbnails open detail pages, preserving the physical aspect ratio. */
+.gear-frame.postcard-thumbnail {
+  aspect-ratio: 1440 / 932;
+  background: transparent;
+}
+
+/* The full postcard on its detail page is flippable. */
 .ephemera-card {
   appearance: none;
   position: relative;
