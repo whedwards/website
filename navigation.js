@@ -75,11 +75,10 @@
   if (!grid) return;
 
   const category = new URLSearchParams(window.location.search).get("category");
-  const selected = category === "keyboards" || category === "keypads" || category === "ephemera"
-    ? category
-    : "all";
+  const normalized = category === "ephemera" ? "postcards" : category;
+  const selected = ["keyboards", "keypads", "postcards"].includes(normalized) ? normalized : "all";
   const heading = document.getElementById("gear-title");
-  const titles = { all: "Collections", keyboards: "Keyboards", keypads: "Keypads", ephemera: "Ephemera" };
+  const titles = { all: "Collections", keyboards: "Keyboards", keypads: "Keypads", postcards: "Postcards" };
 
   grid.querySelectorAll(".gear-item").forEach((item) => {
     item.hidden = selected !== "all" && item.dataset.category !== selected;
