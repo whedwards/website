@@ -75,6 +75,10 @@
   margin: 0;
 }
 
+.about-bio p + p {
+  margin-top: 16px;
+}
+
 @media (max-width: 760px) {
   .about-layout {
     grid-template-columns: minmax(0, 1fr);
