@@ -1,3 +1,8 @@
+// Use the visitor’s current calendar year for the shared footer.
+document.querySelectorAll(".site-copyright-year").forEach(year => {
+  year.textContent = String(new Date().getFullYear());
+});
+
 (() => {
   const disclosure = document.querySelector(".nav-gear");
   if (!disclosure) return;
