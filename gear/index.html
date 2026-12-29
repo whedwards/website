@@ -10,6 +10,132 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="stylesheet" href="/styles.css?v=20261228-web-images">
   <link rel="stylesheet" href="/gear/gear.css?v=20261228-web-images">
+
+  <script>
+    (() => {
+      const layout = new URLSearchParams(location.search).get("layout");
+      if (layout === "editorial" || layout === "catalog") {
+        document.documentElement.dataset.collectionLayout = layout;
+      }
+    })();
+  </script>
+  <style>
+    /* Optional collection layout experiments; the ordinary URL is unchanged. */
+    .collection-preview-nav,
+    .site-header nav .collection-preview-link { display: none; }
+    html[data-collection-layout] .gear-collection-header {
+      --gear-menu-space: 0px;
+      padding-bottom: 12px;
+    }
+    html[data-collection-layout] .gear-collection-header .nav-gear { display: none; }
+    html[data-collection-layout] .gear-collection-header .collection-preview-link {
+      display: inline-flex;
+    }
+    html[data-collection-layout] .interior-page .gear-section {
+      width: min(1320px, calc(100% - 80px));
+      margin-top: 54px;
+      display: grid;
+      align-items: start;
+      column-gap: 38px;
+    }
+    html[data-collection-layout] .gear-heading {
+      font-size: 25px;
+      line-height: 1.2;
+      margin: 0;
+    }
+    html[data-collection-layout] .collection-preview-nav {
+      display: flex;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+    .collection-preview-nav a {
+      text-decoration: none;
+      width: fit-content;
+    }
+    .collection-preview-nav a[aria-current="page"],
+    .collection-preview-nav a:hover,
+    .collection-preview-nav a:focus-visible {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    .collection-preview-nav a:focus-visible {
+      outline: 1px solid var(--green);
+      outline-offset: 4px;
+    }
+    html[data-collection-layout] .gear-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      column-gap: 24px;
+      row-gap: 44px;
+    }
+    html[data-collection-layout] .gear-grid h2 {
+      font-size: 14px;
+      line-height: 1.35;
+      margin: 9px 0 3px;
+    }
+    html[data-collection-layout] .gear-part { font-size: 12px; color: #657168; }
+    html[data-collection-layout="editorial"] .gear-section {
+      grid-template-columns: 150px minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+      row-gap: 22px;
+    }
+    html[data-collection-layout="editorial"] .gear-heading { grid-column: 1; grid-row: 1; }
+    html[data-collection-layout="editorial"] .collection-preview-nav {
+      grid-column: 1;
+      grid-row: 2;
+      flex-direction: column;
+      gap: 13px;
+    }
+    html[data-collection-layout="editorial"] .gear-grid {
+      grid-column: 2;
+      grid-row: 1 / 3;
+    }
+    html[data-collection-layout="catalog"] .gear-section {
+      grid-template-columns: auto minmax(0, 1fr);
+      row-gap: 26px;
+      align-items: center;
+    }
+    html[data-collection-layout="catalog"] .collection-preview-nav {
+      justify-content: end;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    html[data-collection-layout="catalog"] .gear-grid { grid-column: 1 / -1; }
+    @media (max-width: 1160px) {
+      html[data-collection-layout] .gear-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      html[data-collection-layout] .interior-page .gear-section {
+        width: calc(100% - 56px);
+        column-gap: 28px;
+      }
+      html[data-collection-layout="editorial"] .gear-section { grid-template-columns: 132px minmax(0,1fr); }
+    }
+    @media (max-width: 760px) {
+      html[data-collection-layout] .interior-page .gear-section {
+        width: calc(100% - 32px);
+        margin-top: 28px;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto auto auto;
+        row-gap: 20px;
+      }
+      html[data-collection-layout] .gear-heading { grid-column: 1; grid-row: 1; font-size: 23px; }
+      html[data-collection-layout] .collection-preview-nav {
+        grid-column: 1;
+        grid-row: 2;
+        flex-direction: row;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 8px 20px;
+        font-size: 14px;
+      }
+      html[data-collection-layout] .gear-grid {
+        grid-column: 1;
+        grid-row: 3;
+        grid-template-columns: repeat(2, minmax(0,1fr));
+        column-gap: 14px;
+        row-gap: 28px;
+      }
+    }
+  </style>
+
   <script src="/navigation.js?v=6" defer></script>
   <script src="/gear/ephemera.js?v=1" defer></script>
 </head>
@@ -19,6 +145,7 @@
       <a href="/">Home</a>
       <a href="/about/">About</a>
       <a href="/work/">Work</a>
+      <a class="collection-preview-link" aria-current="page" href="/gear/">Collections</a>
       <details class="nav-gear is-current" open>
         <summary>Collections</summary>
         <div class="nav-dropdown">
@@ -33,6 +160,12 @@
   <main class="interior-page">
     <section class="content-section gear-section" aria-labelledby="gear-title">
       <h1 id="gear-title" class="gear-heading">Collections</h1>
+      <nav class="collection-preview-nav" aria-label="Collection categories">
+        <a href="/gear/" data-preview-category="all">All Collections</a>
+        <a href="/gear/?category=keyboards" data-preview-category="keyboards">Keyboards</a>
+        <a href="/gear/?category=keypads" data-preview-category="keypads">Keypads</a>
+        <a href="/gear/?category=ephemera" data-preview-category="ephemera">Ephemera</a>
+      </nav>
       <div class="gear-grid">
         <article class="gear-item" data-category="keyboards">
           <a class="gear-link" href="/gear/1392980/">
@@ -252,5 +385,22 @@
     </div>
   </footer>
 
+  <script>
+    (() => {
+      const layout = document.documentElement.dataset.collectionLayout;
+      if (!layout) return;
+      document.querySelector(".nav-gear").open = false;
+      const category = new URLSearchParams(location.search).get("category");
+      const selected = ["keyboards", "keypads", "ephemera"].includes(category) ? category : "all";
+      document.querySelectorAll("[data-preview-category]").forEach(link => {
+        const view = link.dataset.previewCategory;
+        const url = new URL(link.href);
+        url.searchParams.set("layout", layout);
+        link.href = url.pathname + url.search;
+        if (view === selected) link.setAttribute("aria-current", "page");
+      });
+      document.querySelector(".collection-preview-link").href = "/gear/?layout=" + layout;
+    })();
+  </script>
 </body>
 </html>
