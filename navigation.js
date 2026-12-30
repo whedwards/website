@@ -76,7 +76,7 @@ document.querySelectorAll(".site-copyright-year").forEach(year => {
     });
   });
 
-  // The collection itself remains at /gear/. Category links select a view.
+  // The collection itself remains at /collections/. Category links select a view.
   if (!grid) return;
 
   const category = new URLSearchParams(window.location.search).get("category");
